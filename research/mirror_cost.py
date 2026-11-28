@@ -10,8 +10,9 @@ SysEx bytes) for:
   fm1-base     charlesvestal/fm1-base device/mirror.c: RGB565 runs with a 64-colour cache, frames of <= 256 code
                bytes / 32 rows, sealed in the update framing (pack7 + checksum). Re-implemented from the source.
   fm1b-2x2     the same codec on the band averaged 2x2 to 120 px wide (a possible device-side extension).
-  FM-1 Mirror  pfkellogg/fm1-mirror (as in zvenson/dinghy firmware/src/screen_mirror): 4-byte runs, <= 70-byte
+  BS v1       Big Screen v1 = FM-1 Mirror, pfkellogg (as in zvenson/dinghy firmware/src/screen_mirror): 4-byte runs, <= 70-byte
                row messages.
+  BS v2       Big Screen v2, konsumer/foma bigscreen/bigscreen.h: changed 16x16 tiles, colour cache, <= 128-byte messages.
   brief-332    the original brief's proposal: 2x2 average, RGB332, byte RLE, 7-bit groups.
 
 Worst case for a visualisation: every row of the band is assumed changed and redrawn full width, so fm1-base's
@@ -88,6 +89,55 @@ def fm1mirror_cost(px):
     return total * 4 / 3
 
 
+def bs_hash(c):
+    return ((c >> 11) * 3 + ((c >> 5) & 63) * 5 + (c & 31) * 7) & 63
+
+
+def bs2_run(run):
+    n = 0
+    while run > 32:
+        run -= min(run, 2080)
+        n += 2
+    return n + (1 if run else 0)
+
+
+def bs2_cost(screen, y0, y1, msg=128, tile=16):
+    """konsumer/foma bigscreen.h version 2: the 16x16 tiles that touch rows y0..y1 (all assumed changed), in
+    rectangles of up to (msg - 16) // 3 // 16 tiles of one tile row, each split into messages of <= msg bytes
+    (13-byte header + F7); each message starts with an empty cache, the last colour black."""
+    h, w = screen.shape
+    per = max(1, (msg - 16) // 3 // tile)
+    total = 0
+    for ty in range(y0 // tile * tile, y1, tile):
+        for tx in range(0, w, per * tile):
+            rows = [screen[y, tx:tx + per * tile].tolist() for y in range(ty, min(ty + tile, h))]
+            r = 0
+            while r < len(rows):
+                k, prev, run, cache, n = 13, 0, 0, [0] * 64, 0
+                while r + n < len(rows):
+                    k0, run0, prev0, cache0 = k, run, prev, cache[:]
+                    for c in rows[r + n]:
+                        if c == prev:
+                            run += 1
+                            continue
+                        k += bs2_run(run)
+                        run = 0
+                        i = bs_hash(c)
+                        if cache[i] == c:
+                            k += 1
+                        else:
+                            cache[i] = c
+                            k += 3
+                        prev = c
+                    if n and k + 2 * (run // 2080 + 1) + 1 > msg:
+                        k, run, prev, cache = k0, run0, prev0, cache0
+                        break
+                    n += 1
+                total += k + bs2_run(run) + 1
+                r += n
+    return total * 4 / 3
+
+
 def down2(px):                                      # 2x2 average (RGB888), even height
     r = ((px >> 11) & 31) * 255 // 31
     g = ((px >> 5) & 63) * 255 // 63
@@ -158,12 +208,13 @@ def main():
         if im.size == (240, 240):
             shots[p] = im
     print(f"band rows {y0}..{y1 - 1}; bytes per frame on the wire")
-    print(f"{'source':48s} {'fm1-base':>9s} {'fm1b-2x2':>9s} {'FM-1 Mirror':>11s} {'brief-332':>9s}")
+    print(f"{'source':48s} {'fm1-base':>9s} {'fm1b-2x2':>9s} {'BS v1':>9s} {'BS v2':>9s} {'brief-332':>9s}")
     for name, im in shots.items():
-        px = rgb565(im)[y0:y1]
+        full = rgb565(im)
+        px = full[y0:y1]
         d = down2(px)
         print(f"{name[-48:]:48s} {fm1b_cost(px):9.0f} {fm1b_cost(to565(d)):9.0f} "
-              f"{fm1mirror_cost(px):11.0f} {brief_cost(d):9.0f}")
+              f"{fm1mirror_cost(px):9.0f} {bs2_cost(full, y0, y1):9.0f} {brief_cost(d):9.0f}")
 
 
 if __name__ == "__main__":
