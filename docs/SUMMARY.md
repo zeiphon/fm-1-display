@@ -81,4 +81,6 @@ protocol and frame counts under `"fm1Mirror"`.
   SysEx as test fixtures.
 - M4/M5 on hardware: the USB host and the mirror end to end.
 - M6: the fm1-base mirror decoder (about 52 more firmwares).
-- M7: a one-hour soak against the acceptance criteria in [PLAN.md](PLAN.md).
+- M7: notes to knobs. The FM-1's notes, velocities and mod wheel drive the knob lanes, so ordinary Patternflow
+  patterns follow its playing when its screen is not shown (PLAN.md section 3a).
+- M8: a one-hour soak against the acceptance criteria in [PLAN.md](PLAN.md).

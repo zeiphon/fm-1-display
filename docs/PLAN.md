@@ -40,7 +40,7 @@ sniffing. They are parked in section 8.
 | M3 decoder on the desktop | Done, with simulated FM-1s instead of captures (`tests/host`, below). |
 | M4 USB host on Patternflow | Written (`core_fm1mirror_usb.h`) and compiles against Patternflow's toolchain. Untested on hardware. |
 | M5 mirror end to end | Written (`core_fm1mirror.h`, `feature_fm1mirror.h`) and compiles. Patternflow's boundary and source checks pass. Untested on hardware. |
-| M6 fm1-base mirror, M7 soak | Not started. |
+| M6 fm1-base mirror, M7 notes to knobs, M8 soak | Not started. |
 
 **Cost.** Against stock Patternflow v3.12.0 the edition adds 7.1 KB of static RAM (93,688 against 86,600 bytes) and
 69 KB of flash. At runtime it takes about 190 KB of PSRAM: the screen copy, 113 KB, and three 24 KB panel buffers.
@@ -106,7 +106,7 @@ All of these sit in our own feature directory; no core file is edited (Patternfl
 | `loop` | Attach and detach state machine. Hand the knobs to the crop controls. |
 | `composeFrame` | While mirroring, return the latest 128×64 frame. It must stay well under 1 ms, so it only returns a pointer. |
 | `claimsPattern` / `takePattern` | While mirroring, switch to a blank pattern our feature contributes, as the show feature contributes Black. This saves CPU. Restore the previous pattern on detach. Feature-claimed switches are not written to NVS, so the user's choice survives. |
-| `fillInput` / `observeFrame` | While mirroring: K2 pans the crop, K3 zooms it, K2 push cycles profiles. K1 (brightness) and K4 (SELECT) stay Patternflow's. |
+| `fillInput` / `observeFrame` | While mirroring: K2 pans the crop, K3 zooms it, K2 push cycles profiles. K1 (brightness) and K4 (SELECT) stay Patternflow's. From M7, while patterns show: the FM-1's notes on the knob lanes (section 3a). |
 | `appendStatus` | `/api/status` reports the protocol and version, the FM-1's name, fps, KB/s and dropped frames. |
 
 ### Edition
@@ -133,6 +133,44 @@ already includes (`usb_host.h`, `libusb.a`).
   - Otherwise the full screen, letterboxed to 64×64 in the middle.
 - **Scaling:** area-average (box filter, fixed point), so 1-px lines survive the 0.5× reduction. Nearest-neighbour
   is an option. RGB565 is widened to RGB888; Patternflow's blit already does brightness and gamma.
+
+## 3a. Notes to knobs: patterns that follow the FM-1's playing
+
+The FM-1 also sends its notes and controllers on the USB link the mirror already holds. This part turns them into
+knob movement, so Patternflow's ordinary patterns react to what is played. Patterns cannot read MIDI themselves: all
+a pattern sees each frame is the four knobs, the four buttons and one 0-1 "lane" value per knob (`abi/pf_abi.h`).
+The `audio_in` and weather features drive patterns through those lanes, and this does the same. There are no core
+edits, and installed `.pfm` modules work unchanged.
+
+**When it acts.** Whenever an FM-1 is attached and the panel is showing patterns, not the FM-1's screen. That covers
+a firmware without Big Screen, the mirror switched off on the NETWORK screen, and a new **PATTERNS** view: one more
+step in K2's click cycle, after PANEL, TOP and FULL, that keeps the panel on patterns while the FM-1 plays them. It
+is kept per firmware like the other views.
+
+**Default mapping**, one lane per knob:
+
+| Knob | Lane value (0-1) | From |
+| --- | --- | --- |
+| 1 | Energy: jumps to the velocity on each note-on, then decays (about 300 ms half-life) | note-on velocity |
+| 2 | Pitch of the newest held note, C1-C7 mapped 0-1, glides when no note is held | note number |
+| 3 | Density: held notes, plus notes per second, scaled and smoothed | note-on / note-off count |
+| 4 | Mod wheel (CC 1), or another CC set at build time | control change |
+
+The mapping lives in `mirror/` as plain C++ (one `onMidi(packet, now)` in, four lane values out), so the host tests
+check it without hardware. The USB task feeds it every event packet that is not SysEx. The frame loop's `fillInput`
+copies the four values into `knobAudioActive` / `knobAudioValue`.
+
+**Precedence.** As with every lane source, a hand on an encoder wins: that knob's lane stops until it has been still
+for a few seconds. MIDI channel: all by default; `PF_FM1MIRROR_MIDI_CHANNEL` picks one. Build-time settings choose
+the CC on knob 4, the pitch range and the decay. A console page to change them can come later.
+
+**Open points.**
+- Some firmwares send notes only with a KEY OUT setting on (FM-1 Big Screen's README says so for some). Check per
+  firmware in M7 and note it in the feature's README.
+- Patterns read lanes differently, and some ignore them. The test is a stock pattern from the Basics pack that
+  follows the playing. The panel's own SELECT screen picks which pattern.
+- Not combinable with the `midi` feature's USB transport: the port is the FM-1's host. Its Wi-Fi (RTP-MIDI) transport
+  could sit alongside, and a DAW's CC would then share the lanes with the FM-1 (an absolute CC holds a knob, as now).
 
 ## 4. Hardware
 
@@ -163,7 +201,8 @@ Stop and report after each one.
 | M4 | USB host on Patternflow | The FM-1 enumerates, its MIDI interface is claimed, and the keepalive runs. The panel shows "FM-1: <name>". Checked: Wi-Fi updates still work, USB serial doesn't stall the loop, 5 V is solved, free internal RAM is recorded. |
 | M5 | Mirror end to end | v2 is negotiated, with v1 fallback. `composeFrame` works, patterns switch away and back on attach and detach, the crop knobs and profiles work, and fps and KB/s are reported. Tested with OberVave, a factory build (SLOOP) and FOMAJAM. |
 | M6 | fm1-base mirror | Our own decoder. On attach, send both the Big Screen hello and the fm1-base request; the first protocol that answers wins. Tested with Polly and a factory build of an fm1-base app. |
-| M7 | Soak and acceptance | One hour of playing with the criteria below met. |
+| M7 | Notes to knobs | Section 3a. With a simulated FM-1 in `tests/host`: notes, velocities and CCs land on the right lanes and decay as specified. On hardware: a stock pattern visibly follows the FM-1's playing with the screen off, and a hand on a knob takes it back at once. |
+| M8 | Soak and acceptance | One hour of playing with the criteria below met. |
 
 **Later, optional:**
 
