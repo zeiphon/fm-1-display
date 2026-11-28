@@ -1,0 +1,344 @@
+# Derived from the firmware list of The Firmware Hub - https://thefirmwarehub.com (CC-BY-4.0), 2026-11-28.
+# Classification by file layout and lcd.c / fm1.toml / usb.c contents at each repo's default branch HEAD.
+repo,hub_ids,base,lcd_hook,existing_mirror,usb_mirror_ring,installs
+isod89/sloop-fm1,sloop,Felucca lineage,standard,none,no,15671
+juanjiant-bit/jiant,jiant,Felucca lineage,standard,none,no,10723
+illuminus5/skiff,skiff,Felucca lineage,standard,none,no,8032
+hugelton/felucca,felucca,Felucca lineage,standard,none,n/a,5684
+charlesvestal/fm1-amb,amb,fm1-base app,n/a,none,n/a,4744
+ruppert/fmini-1,fmini,Felucca lineage,standard,none,no,4282
+zvenson/obervave,obervave,Felucca lineage,standard,FM-1 Mirror (LCD_MIRROR),no,4004
+kidbee85-beep/mutable-dreams,mutable,fm1-base app,n/a,fm1-base mirror,n/a,3470
+keremimo/melodee,melodee,Felucca lineage,standard,none,no,3410
+charlesvestal/fm1-x0x,x0x,Felucca lineage,standard,none,no,3348
+isod89/clipper-fm1,clipper,Felucca lineage,standard,none,no,3055
+ficusficusov/coralflower,coralflower,Felucca lineage,standard,none,no,2888
+quixotic7/choralrootfm1,choralroot,Felucca lineage,standard,none,no,2519
+styvesgoupil/frasil,frasil,fm1-base app,n/a,fm1-base mirror,n/a,2511
+grimmbient/grimm,grimm,Felucca lineage,standard,none,no,2496
+jasonpersinger/ghoulbox-fm1-dungeon-synth,ghoulbox,Felucca lineage,standard,none,no,2253
+nzimas/tonitor,tonitor,Felucca lineage,standard,none,no,1564
+charlesvestal/fm1-loom,loom,fm1-base app,n/a,none,n/a,1547
+aceyprime/zen-1,zen,Felucca lineage,standard,none,no,1494
+evanyerburgh/niagara-drift,niagara,Felucca lineage,standard,none,no,1436
+sbegueria/fm1-dub,dub,Felucca lineage,standard,none,no,1434
+adamcharleswilsonmusic-code/fart-machine-one,fart,Felucca lineage,standard,none,no,1306
+spampy-droid/spampy-0.0-r949,spampy,Felucca lineage,standard,none,no,1292
+fartypants/fm1-nachtfahrt,nachtfahrt,Felucca lineage,standard,none,no,1194
+rustypawz/fm1-hyp1,hyp1,fm1-base app,n/a,none,n/a,1142
+deadactive/hortator,hortator hortator-bt,Felucca lineage,standard,none,no,1087
+joshbartlettband-web/felucca-rainbow,rainbow,Felucca lineage,standard,none,no,1025
+patttf/fm-106,fm106,Dinghy,standard,none,yes,968
+charlesvestal/fm1-fomni,fomni,Felucca lineage,standard,none,no,922
+de-pattern/ravel_fm1,ravel,Felucca-like (other build),standard,none,n/a,906
+inigohernandez/mono2k,mono2k,Felucca-like (other build),standard,none,n/a,861
+jakehandy/h1,h1,fm1-base app,n/a,none,n/a,806
+deamonslinky/perf-1,perf1,Felucca lineage,standard,none,no,774
+profikid/fm1-break-choppah,choppah,fm1-base app,n/a,none,n/a,751
+eatyourgreensstudio-dotcom/karma-fm1,karma,Felucca lineage,standard,none,no,728
+joakimeriksson/fm1-dock,fm1dock,Dinghy,standard,none,no,622
+zvenson/dxsloop,sloopdx,Felucca lineage,standard,none,no,619
+andrewgg88/s1vave,s1vave,Felucca lineage,standard,none,no,615
+flexor-r/loaf-breaker,loafbreaker,fm1-base app,n/a,fm1-base mirror,n/a,587
+sparky480v/dark-1,dark1,Felucca lineage,standard,none,no,577
+guizmoh/k-wasub_firmware_for_fm1,kwasub,Felucca lineage,standard,none,no,565
+animatek/fm1-animatek,atek303,fm1-base app,n/a,none,n/a,511
+zvenson/zp12,zp12,Felucca lineage,standard,none,no,504
+twochannels/cs-1,cs1,Felucca lineage,standard,none,no,500
+jadamsowers/fm1-fimba,fimba,Felucca lineage,standard,none,no,483
+antonioaltea/fmel-1,fmel,Felucca lineage,standard,none,no,482
+marcgoudy/guru-600,guru600,Felucca lineage,standard,none,no,465
+charlesvestal/fm1-monk,monk,Felucca lineage,standard,none,no,456
+rastapopolix/tessera,tessera,Felucca lineage,standard,none,no,452
+polarpatch/arctic-scream-fm-1,arctic,Felucca lineage,standard,FM-1 Mirror (LCD_MIRROR),no,437
+inigohernandez/demake-synth,demake,Felucca-like (other build),standard,none,n/a,420
+gadlele/golana,golana,Felucca lineage,standard,none,no,403
+madmooneyham/penumbra,penumbra,Felucca lineage,standard,none,no,390
+dspaudio/orbit,orbit,Felucca lineage,standard,none,no,373
+pbarilla/chipbox,chipbox,Felucca lineage,standard,none,no,371
+cartesive/fumi-1,fumi,Felucca lineage,standard,none,no,367
+stephencummins/fm1-aisling,aisling,Felucca lineage,standard,none,no,366
+math0ne/fm1-chord,chord,Felucca lineage,standard,none,no,358
+leonardomirabal/frodhes,frodhes,Felucca lineage,standard,none,no,347
+philip-bos/echofield-fm1,echofield,fm1-base app,n/a,fm1-base mirror,n/a,329
+eldontyrellcorp/mini-tone,minitone,Felucca lineage,standard,none,no,303
+fatcatstudios-hub/vesper-fm1,vesper,fm1-base app,n/a,none,n/a,289
+okumurari2/maku,maku,Felucca lineage,standard,none,no,288
+osr-experiment/osr-1,blop,fm1-base app,n/a,none,n/a,285
+sparky480v/hadal-1,hadal1,fm1-base app,n/a,none,n/a,277
+spike-the-percussionist/noiz_demons,noizdemons,Felucca lineage,standard,none,no,269
+galfaroth/mnm1,mnm1,Felucca lineage,standard,none,no,264
+guizmoh/kawa-tracker-fm1,kawa,Felucca lineage,standard,none,no,264
+altessproduction/sloop-dub-fm1,sloopdub,Felucca lineage,standard,none,no,254
+zvenson/shineon,shineon,Felucca lineage,standard,FM-1 Mirror (LCD_MIRROR),no,247
+nzimas/bigorna,bigorna,Felucca lineage,standard,none,no,234
+eli7vh/felucca,waveloop,Felucca lineage,standard,none,no,229
+majnikool/sloop-fm1,sloopbanks,Felucca lineage,standard,none,no,216
+philip-bos/jamtrack-fm1,jamtrack,fm1-base app,n/a,fm1-base mirror,n/a,213
+dmajka/elixir,elixir,Felucca lineage,standard,none,no,212
+hericdk/winampfm,winampfm,Felucca lineage,standard,none,no,211
+pbarilla/smileyface,smileyface,Felucca lineage,standard,none,no,210
+blackkittendevices/kitten-synths,kitten,other/unknown,n/a,none,n/a,204
+quixotic7/purplemonkeyfm1,purplemonkey,Felucca lineage,standard,none,no,203
+ockm-studio/satie-1,satie1,Felucca lineage,standard,none,no,200
+delirioux/tuna,tuna,Felucca lineage,standard,none,no,191
+historyofsky/m-pyre,mpyre,Felucca lineage,standard,none,no,189
+fbnfrtg/drift-fm1,drift,Felucca lineage,standard,none,no,187
+khavld/artihive,artihive,Felucca lineage,standard,none,no,186
+kidbee85-beep/bunker-evolved,bunker,Felucca lineage,standard,none,no,177
+bonszaimusic/caravel,caravel,Felucca lineage,standard,none,no,177
+zeptosecond-dsp/arcturus-s6,arcturus,Dinghy,standard,none,no,174
+erbubar23/bubba-machine,bubba,other (own build),n/a,none,n/a,170
+oscillr/duell,duell,Felucca lineage,standard,none,no,166
+ejtb76/amenity,amenity,fm1-base app,n/a,none,n/a,161
+owenkirby/carnac-os,carnac,other/unknown,n/a,none,n/a,157
+hericdk/fm1-quest,fm1quest,Felucca lineage,standard,none,no,153
+joakimeriksson/scintilla-fm1,scintilla,Felucca lineage,standard,none,no,150
+shan-sherif/fm-1-chimera-vocal,fm1chimeravocal,fm1-base app,n/a,none,n/a,147
+fvalente/gammawave-fm1,gammawave,Felucca lineage,standard,none,no,143
+charlesvestal/fm1-polly,polly,fm1-base app,n/a,fm1-base mirror,n/a,141
+jsopdebeeck/fm1-delrio,delrio,fm1-base app,n/a,none,n/a,141
+jackiealacrity2373/fm1-j6,j6,fm1-base app,n/a,none,n/a,138
+mr-roboto/fm1-x0x-rmx,x0xrmx,Felucca lineage,standard,none,no,138
+renebohne/sloop-fm1,floyd,Felucca lineage,standard,none,no,132
+hericdk/nomanskyfm,nmsfm,Felucca lineage,standard,none,no,129
+likst4/skiff-atlatl,atlatl,Felucca lineage,standard,FM-1 Mirror (LCD_MIRROR),no,129
+zednaked/jangada,jangada,Felucca lineage,standard,none,no,129
+swtdr34mz-afk/stranger_synth,strangersynth,fm1-base app,n/a,none,n/a,129
+lotionontheskin/neon,neon,Felucca lineage,standard,none,n/a,128
+drophlex/andromedafm1,andromeda,Felucca lineage,standard,none,yes,127
+reytian/fm1-min1,min1,Felucca lineage,standard,none,no,127
+delirioux/sill,sill,Felucca lineage,standard,none,no,125
+apiel/fm1-tribe,tribe,Felucca lineage,standard,none,no,121
+stoogs/guitchordi,guitchordi,Felucca lineage,standard,none,no,117
+dsablic/sidou,sidou,other (own build),n/a,none,n/a,116
+sikkenworks/etch,etch,other (own build),n/a,none,n/a,116
+pbarilla/drumlab,drumlab,Felucca lineage,standard,none,no,112
+swtdr34mz-afk/offworld,offworld,fm1-base app,n/a,none,n/a,111
+sparky480v/zenith-1,zenith1,fm1-base app,n/a,none,n/a,106
+jartificer/fm1-gm,fm1gm,Felucca lineage,standard,none,no,101
+kidbee85-beep/cut-a-dor-release,cutador,Felucca lineage,standard,none,no,97
+chancethemaker/felucca,salt,Felucca lineage,standard,none,no,95
+genkigenki/vector37,vector37,Felucca lineage,standard,none,no,92
+echoe/felucca_8_patterns,felucca8,Felucca lineage,standard,none,yes,90
+putchdev/opn-1,opn1,Felucca lineage,standard,none,no,90
+hirakos999/modelar,modelar,fm1-base app,n/a,none,n/a,88
+mattkuebrich/patchwerk,patchwerk,fm1-base app,n/a,fm1-base mirror,n/a,87
+slothpallas/mope-1,mope1,Felucca lineage,standard,none,no,87
+miguelhd/ruido,ruido,other (own build),n/a,none,n/a,87
+benbadio/hera-fm1,hera,Dinghy,standard,none,no,87
+pingaudio/ping-os-1,pingos1,fm1-base app,n/a,none,n/a,86
+putchdev/sid-1,sid1,Felucca lineage,standard,none,no,82
+mr-roboto/nauclerus,nauclerus,Felucca lineage,standard,none,no,82
+forban5929/alter-fm1,alter,Felucca lineage,standard,none,n/a,82
+wissamsader/dabke,dabke,fm1-base app,n/a,none,n/a,80
+altessproduction/ass-id_fm1,assid,fm1-base app,n/a,none,n/a,79
+ianp06/bocjuhn,bocjuhn,Felucca lineage,standard,none,no,75
+llozd/bytemania,bytemania,Felucca lineage,standard,none,no,75
+bk40-home/m-vsynth2,mvsynth2,Felucca lineage,standard,none,no,73
+r-jeb/setbfree-fm1,b3organ,Dinghy,standard,none,no,73
+charlesvestal/fm1-ctl,ctl,fm1-base app,n/a,none,n/a,73
+madmooneyham/ombak,ombak,Felucca lineage,standard,none,no,72
+konsumer/fomajam,fomajam,Felucca lineage,standard,none,yes,71
+romainguy/adrift,adrift,other/unknown,n/a,none,n/a,69
+dspaudio/mc-1,mc1,other (own build),n/a,none,n/a,69
+stets43/manifold,manifold,fm1-base app,n/a,none,n/a,67
+saulofilho/glitch,glitch,Felucca lineage,standard,none,no,66
+cursedsound-music/cs_fm1,cursedos,Felucca lineage,standard,none,no,65
+hitosu/ptfm,ptfm,other/unknown,n/a,none,n/a,62
+adamcharleswilsonmusic-code/trumpagotchi,trumpagotchi,Felucca lineage,standard,none,no,61
+co-oscillator/loom-fm-1,loomfm1,Felucca lineage,standard,none,no,60
+provostprovost/blues,bluesbox,Dinghy,standard,none,no,60
+drophlex/dark-funk-durcal-synt-fm1,darkfunkdurcalsynt,Felucca lineage,standard,none,yes,60
+zvenson/vibe-link,vibe-link,Felucca lineage,standard,none,no,59
+quixotic7/fizz,fizz,fm1-base app,n/a,none,n/a,59
+lelacnoir-lab/sillage,sillage,Felucca lineage,standard,none,no,58
+delirioux/daurade,daurade,Felucca lineage,standard,none,no,56
+theshrimpblimp/pigeon,pigeon,Felucca lineage,standard,none,no,55
+beatcult/cultbox,cultbox,Felucca lineage,standard,none,no,55
+leonardomirabal/textura,textura,Felucca-like (other build),standard,none,n/a,55
+marksweiss/tastywaves,tastywaves,Felucca lineage,standard,none,no,54
+seajaysec/386-dx-fm1-karaokebot,386dx,Felucca lineage,standard,none,no,54
+xforsa/kriechstrom,kriechstrom,Felucca lineage,standard,none,yes,53
+esbenvb/fm1-dx747,dx747,FM1 Open (M-VAVE SDK),n/a,none,n/a,53
+guillel51/quantum-gammawave,quantumgammawave,Felucca lineage,standard,none,no,51
+pjac1810/spellbox,spellbox,Felucca lineage,standard,none,no,49
+646timur-cell/pulhra_main,pulhra,Felucca lineage,standard,none,no,48
+bunnyorchard/jam-playground,jam,Felucca lineage,standard,none,no,48
+ocean/estampie,estampie,Felucca lineage,standard,none,no,47
+morbious22/fm1-800,fm1800,Felucca lineage,standard,none,n/a,46
+provostprovost/castletunia,castletunia,Dinghy,standard,none,no,45
+tammygucci/valee,valle,Felucca lineage,standard,none,no,44
+swtdr34mz-afk/grain_piano,grainpiano,fm1-base app,n/a,none,n/a,44
+plieuw/hawk-chua,hawkchua,Felucca lineage,standard,none,no,44
+bourbonwx/dungeon-tracker,dungeontracker,Felucca lineage,standard,none,no,42
+miketsak/evanders-music-box--fm-1-larp-firmware,emb,other/unknown,n/a,none,n/a,41
+kotmorderca/xmod,xmod,other (own build),n/a,none,n/a,40
+sikkenworks/beetle,beetle,other/unknown,n/a,none,n/a,39
+thenewwazoo/flat-20,flat20,Felucca lineage,standard,none,no,38
+chasedeanda/cord-fm1,cord,Felucca lineage,standard,none,no,37
+quixotic7/evilgenius,evilgenius,fm1-base app,n/a,none,n/a,37
+thegrizard/after-images,afterimages,fm1-base app,n/a,none,n/a,37
+imijes/bass-something-2,basssomething2,fm1-base app,n/a,none,n/a,36
+bk40-home/m-vance,mvance,Felucca lineage,standard,none,no,36
+tentacletunes/abyss,abyss,other/unknown,n/a,none,n/a,36
+abektes/a22,a22,fm1-base app,n/a,none,n/a,36
+superxor/amb-pond,ambpond,fm1-base app,n/a,none,n/a,36
+saulofilho/coqui-fm1,coqui,Felucca lineage,standard,none,no,35
+theowecker/fm1-moss,moss1,fm1-base app,n/a,none,n/a,34
+quixotic7/remotefm1,remotefm1,fm1-base app,n/a,none,n/a,33
+davidamomusic/fm-fam,fmfam,fm1-base app,n/a,fm1-base mirror,n/a,33
+sikkenworks/b1-drawbar-organ,b1,other/unknown,n/a,none,n/a,32
+delirioux/makohai,makohai,Felucca lineage,standard,none,no,31
+hacha/paperlagoon,paperlagoon,fm1-base app,n/a,none,n/a,31
+hacha/rhinotiger,rhinotiger,fm1-base app,n/a,none,n/a,31
+swtdr34mz-afk/six_machines,sixmachines,fm1-base app,n/a,none,n/a,30
+ant25fr/viber,viber,Felucca lineage,standard,none,no,30
+hamperj/rhytm-sec-1,rhytmsec1,other/unknown,n/a,none,n/a,30
+f0nski/quartz,quartz,fm1-base app,n/a,none,n/a,30
+tomorrowsman/fm1-samsara,samsara,fm1-base app,n/a,none,n/a,30
+mammothcheese/quartet,quartet,Felucca lineage,standard,none,no,30
+jiripisa/fm1-berlinan,berlinan,fm1-base app,n/a,none,n/a,29
+npi3pak/fm1-gator,gator,other/unknown,n/a,none,n/a,29
+leonardolopezchavira/sq80-fm1,sq80,fm1-base app,n/a,none,n/a,29
+swtdr34mz-afk/collapse,collapse,fm1-base app,n/a,none,n/a,29
+stripedbear/freitakt,freitakt,Felucca lineage,standard,none,no,29
+drophlex/dfd-acid-engine,dfdacidengine,Felucca lineage,standard,none,yes,29
+delirioux/manta,manta,Felucca lineage,standard,none,no,29
+zvenson/dinghy,dinghy,Dinghy,standard,FM-1 Mirror (LCD_MIRROR),no,28
+andrewdamelio/aurora-fm1,aurora,other/unknown,n/a,none,n/a,28
+galfaroth/veffbox,veffbox,other (own build),n/a,none,n/a,27
+blackkittendevices/kitten-rack,kittenrack,Felucca lineage,standard,none,no,27
+swtdr34mz-afk/chord_run,chordrun,fm1-base app,n/a,none,n/a,26
+wav0902/wav-fm1,arpwav09,Dinghy,standard,none,no,26
+sikkenworks/rupture,rupture,other (own build),n/a,none,n/a,26
+swtdr34mz-afk/rand,rand,fm1-base app,n/a,none,n/a,26
+dp3oyb/dp3oyb,dp3oyb,Felucca lineage,standard,none,n/a,25
+ejtb76/gabberkix,gabberkix,fm1-base app,n/a,none,n/a,25
+spinnicholas/lvm-wanderer-fm1,wanderer,Dinghy,standard,none,no,25
+eldontyrellcorp/mini-ju08,miniju08,Felucca lineage,standard,none,no,24
+nickculbertson/fm1-mighty-arcade,mightyarcade,fm1-base app,n/a,none,n/a,24
+drophlex/orbita,orbita,Felucca lineage,standard,none,yes,23
+clickysteve/clatter-pocket,clatter,other (own build),n/a,none,n/a,23
+michamilz/fm1-yoga,fm1yoga,fm1-base app,n/a,none,n/a,23
+thomasj/fm1-sidj,sidj,Felucca lineage,standard,none,no,22
+hanzvolt/p-vox,pvox,Felucca lineage,standard,none,no,22
+swtdr34mz-afk/fikh-s,fikhs,fm1-base app,n/a,none,n/a,22
+polarpatch/fm-1-again,fm1again,fm1-base app,n/a,fm1-base mirror,n/a,21
+swtdr34mz-afk/insert_coin,insertcoin,fm1-base app,n/a,none,n/a,21
+pianomansam/fm1-vnl,vnl1,fm1-base app,n/a,none,n/a,21
+adamcharleswilsonmusic-code/rambeaver,rambeaver,Felucca lineage,standard,none,no,21
+delirioux/flyfish,flyfish,Felucca lineage,standard,none,no,21
+r-jeb/rdpno-fm1,rdpno,Felucca lineage,standard,none,no,21
+morriskraken/ravefm2,ravefm2,Felucca lineage,standard,none,no,20
+barnierg76/golf-fm1,golf,fm1-base app,n/a,fm1-base mirror,n/a,20
+tokumine/fm1-claire-piano,clairpiano,fm1-base app,n/a,none,n/a,20
+mammothcheese/conductor,conductor,Felucca lineage,standard,none,no,20
+wisestwizard/deepfield,deepfield,fm1-base app,n/a,none,n/a,20
+orbitator/luxr,luxr,Felucca lineage,standard,none,no,19
+mammothcheese/splitmilk,splitmilk,Felucca lineage,standard,none,no,18
+josh-mcfarlin/boopbox,boopbox,Felucca lineage,standard,none,no,18
+sog-maker/trapstation-os,trapstationos,Felucca lineage,standard,none,no,18
+elpabl0/pocketband,pocketband,Felucca lineage,standard,none,no,18
+leonardolopezchavira/minibrute-fm1,mb1,fm1-base app,n/a,none,n/a,17
+eldontyrellcorp/mini-grain,minigrain,Felucca lineage,standard,none,no,17
+altessproduction/dub-box-fm1,dubbox,fm1-base app,n/a,none,n/a,16
+wulgaren/araminta,araminta,Felucca lineage,standard,none,no,16
+luigirossi-music/fm1-tonic,fm1tonic,Felucca lineage,standard,none,no,16
+eberonltd/stallion-fm1,stallion,Felucca lineage,standard,none,no,15
+delirioux/sardine,sardine,Felucca lineage,standard,none,n/a,15
+benbadio/morpheus-fm1,morpheus,Dinghy,standard,none,no,15
+actuallysparky/fm-1-unholy-union-generative-drone-firmware,unholy,Felucca lineage,standard,none,no,14
+jartificer/fm1-trax,fm1trax,Felucca lineage,standard,none,no,13
+fenderberg/fm1-sy1,sy1,fm1-base app,n/a,none,n/a,13
+adamcharleswilsonmusic-code/hungry-travis,hungrytravis,Felucca lineage,standard,none,no,13
+dpwe/fm1-amy,fm1amy,Felucca lineage,standard,none,no,12
+kdziamura/fm1-mumble,mumble,fm1-base app,n/a,none,n/a,12
+track-forge/bgirl-fm1,bgirlfm1,Felucca lineage,standard,none,n/a,12
+mello-d/yehnah,yehnah,Felucca lineage,standard,none,no,11
+jaak-stjaaques/loopheads-public,loopheads,Dinghy,standard,none,no,11
+kurzhaar168/kurzhaar,kurzhaar,Dinghy,standard,none,no,11
+markterm/monohull,monohull,other/unknown,n/a,none,n/a,11
+joakimeriksson/fm1-sid,fm1sid,Felucca-like (other build),standard,none,n/a,11
+echoe/argo_fm1,argo,Felucca lineage,standard,none,yes,10
+michaelaperry/astra-fm-1,astra,other (own build),n/a,none,n/a,10
+ignis32/midimonitor_fm1,midimon,fm1-base app,n/a,none,n/a,10
+nickculbertson/fm1-mighty-arp,mightyarp,fm1-base app,n/a,none,n/a,9
+wootr0p/fmav1,fmav1,Felucca lineage,standard,FM-1 Mirror (LCD_MIRROR),no,9
+chasedeanda/rakt-fm1,rakt,Felucca lineage,standard,none,no,9
+maxmaximoff/volna,volna,Felucca lineage,standard,none,no,9
+kjs4discovery/kicksidesidekick,kicksidesidekick,fm1-base app,n/a,none,n/a,9
+dzwerg/golana-dz,golanadz,Felucca lineage,standard,none,no,9
+piotrwozniak/piterfly,piterfly,Felucca lineage,standard,none,no,8
+bunglesociety/modular-one,modularone,Felucca lineage,standard,none,no,8
+captainchronosis/xenolith,xenolith,fm1-base app,n/a,none,n/a,8
+mdmarinato/mdma,mdma,other/unknown,n/a,none,n/a,7
+mlwilki/fm1-hero,fm1hero,Felucca lineage,standard,none,no,7
+davidamomusic/fm-kick,fmkick,fm1-base app,n/a,fm1-base mirror,n/a,7
+mlwilki/fm1_gta,fm1gta,Felucca lineage,standard,none,no,7
+vincentzsk-prod/dog5,dg5,Felucca lineage,standard,none,no,7
+bertrandhustle2/skiff,opdream,Felucca lineage,standard,none,no,7
+kevinsint/bourdon,bourdon,other/unknown,n/a,none,n/a,7
+tom-rfid/openvalive_fm-1,openvalive,fm1-base app,n/a,none,n/a,6
+mr-roboto/fm1-tangram,tangram,fm1-base app,n/a,none,n/a,6
+guinanno1/fm1-gio,gio,fm1-base app,n/a,fm1-base mirror,n/a,6
+virusiinstaller/nano-freak-fm1,nanofreak,Felucca lineage,standard,none,no,5
+doohinkus/kris-jangle,krisjangle,fm1-base app,n/a,fm1-base mirror,n/a,5
+fedlic/fm1-gwaan1,gwaan1,fm1-base app,n/a,none,n/a,5
+glvno/matryoshka,matryoshka,Felucca lineage,different,none,no,5
+oikoaudio/tack,tack,fm1-base app,n/a,none,n/a,5
+halfman73/dayv-x,dayvx,Felucca lineage,standard,none,n/a,5
+mammothcheese/obscuraline,obscuraline,Felucca lineage,standard,none,no,5
+danielgilbert/juicy,juicy,Felucca lineage,standard,none,no,5
+dzwerg/keystep-one,keystepone,fm1-base app,n/a,none,n/a,4
+fenderberg/fm1-nc-companion,nccnovationcircuitcompan,Felucca lineage,standard,none,no,4
+stephencummins/fx1-aisling,aislingfx1,Felucca lineage,standard,none,no,4
+saulofilho/baile-fm1,baile,Felucca lineage,standard,none,no,4
+fadyone/brussels-fm1,brussels,Felucca lineage,standard,none,no,3
+sikkenworks/beetle-blue,beetleblue,other/unknown,n/a,none,n/a,3
+swtdr34mz-afk/gargoyle,gargoyle,fm1-base app,n/a,none,n/a,3
+swtdr34mz-afk/problem-6,prophet67,fm1-base app,n/a,none,n/a,2
+wellingtonsaam/fm1-pocket-tutor,fm1pockettutor,Dinghy,standard,none,no,2
+bunglesociety/modular-landscape,modularlandscape,Felucca lineage,standard,none,no,2
+unkleblairy/bbl-jam-box,bbljambox,Felucca lineage,standard,none,no,1
+juan-ms2lab/playa,playa,other (own build),n/a,none,n/a,1
+barnierg76/tekstuur-fm1,tekstuur,fm1-base app,n/a,fm1-base mirror,n/a,1
+orianbsilva/obssynth-fm1,obssynthfm1,Felucca lineage,standard,none,no,0
+jpark-spec/fmy262,fmy262,fm1-base app,n/a,none,n/a,0
+perawoga2-coder/stack,stack,fm1-base app,n/a,none,n/a,0
+enkerli/mvane-yard,mvaneyard,fm1-base app,n/a,none,n/a,0
+maxravedj/fm1-audio-router,audiorouter,fm1-base app,n/a,none,n/a,0
+mammothcheese/clavioline,clavioline,Felucca lineage,standard,none,no,0
+m-vave/fm1_open,,FM1 Open (M-VAVE SDK),n/a,none,n/a,0
+mwedmark/fm1-sf2,fm1sf2,other/unknown,n/a,none,n/a,0
+texasradio/bb1-firmware,bb1,Felucca lineage,standard,none,no,0
+kevinelliott/fm-1-agent-deck,agtdeck,Dinghy,standard,none,no,0
+swtdr34mz-afk/ba-55,ba55,fm1-base app,n/a,none,n/a,0
+deadactive/fmdj,fmdj,Felucca lineage,standard,none,no,0
+dpangerl/fernbedienung,fernbedienung,other/unknown,n/a,none,n/a,0
+dreamsofbacon/lsdj-burrito-src,lsdjburrito,Felucca lineage,standard,none,no,0
+stephencummins/fm1-zodiac,zodiac,fm1-base app,n/a,none,n/a,0
+youlisse/u0u,u0u,Felucca lineage,standard,none,yes,0
+daviddwlee84/fm1-metronome,metronome,fm1-base app,n/a,none,n/a,0
+swtdr34mz-afk/monsun,monsun,fm1-base app,n/a,none,n/a,0
+orgelbobo/orgigs,orgigs,Felucca lineage,standard,none,no,0
+texasradio/telegram-101-fm1-firmware,telegram101,Felucca lineage,standard,none,no,0
+perawoga2-coder/fm1sampa,burgerstudiofm1,Felucca lineage,standard,none,yes,0
+utopick/fm1-pocket,tether,Dinghy,standard,none,no,0
+bunglesociety/modular-koi,modularkoi,Felucca lineage,standard,none,no,0
+gaskb/cozy-fm1-games,cozyfm1games,Dinghy,standard,none,no,0
+ejtb76/fmlarynx,fmlarynx,fm1-base app,n/a,none,n/a,0
+bunglesociety/modular-compagnon-fm1,modularcompagnonfm1,Felucca lineage,standard,none,no,0
+shan-sherif/fm-1-midi-mania,fm1midimania,Felucca lineage,standard,none,yes,0
+de-pattern/viscera,visceratape,other/unknown,n/a,none,n/a,0
+daviddwlee84/fm1-morse,morse,fm1-base app,n/a,none,n/a,0
+oscillr/lrry,lrry,Felucca lineage,standard,none,no,0
+jasonbot/atl-atl,atlatltheatltuner,other/unknown,n/a,none,n/a,0
+dpangerl/beiwagen,beiwagen,other/unknown,n/a,none,n/a,0
+jazzyrhythmer/rhythmer,rhythmer,Felucca lineage,standard,none,no,0
+michaelaperry/miku-fm1,mikufm,other (own build),n/a,none,n/a,0
+okulik/fm1-zx,fm1zx,other (own build),n/a,none,n/a,0
+schwartzworld/shifl,shifl,Felucca lineage,standard,none,no,0
+fc79/drumtonic,drumtonic,Dinghy,standard,none,no,0
+mlwilki/fm1_gta_multiplayer,fm1gtamultiplayer,fm1-base app,n/a,none,n/a,0
+dustekin/plissken,plissken,fm1-base app,n/a,none,n/a,0
