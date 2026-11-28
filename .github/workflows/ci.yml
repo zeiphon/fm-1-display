@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pillow (PNGs of the test pictures)
+        run: pip install --quiet Pillow
+      - name: host tests (ASan, UBSan)
+        run: make -C tests/host
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: host-test-pictures
+          path: tests/host/out/*.png
+
+  firmware:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('vendor/patternflow/firmware/patternflow/platformio.ini') }}
+      - name: PlatformIO (the version Patternflow's CI uses)
+        run: pip install --quiet platformio==6.1.19
+      - name: Patternflow's boundary and source checks, with the feature composed in
+        run: tools/check-patternflow.sh
+      - name: build the fm1-mirror edition
+        run: tools/build-firmware.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fm1-mirror-firmware
+          path: build/*.bin

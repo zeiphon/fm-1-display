@@ -1,6 +1,7 @@
 # FM-1 screen on a Patternflow panel: plan
 
-Status: plan, revision 2, 2026-11-28. Nothing is built yet.
+Status: revision 2, 2026-11-28. The ESP32-S3 side is written and compiles, and is tested against simulated FM-1s.
+Nothing has run on hardware yet. See [Where it stands](#where-it-stands).
 
 **What changed from revision 1.** The ecosystem already has the hard parts. FM-1 firmwares can send their screen
 over USB-MIDI with **Big Screen** (v1 since 31 Oct, v2 since 9 Nov). A "factory" publishes Big Screen builds of the
@@ -29,6 +30,38 @@ Protocols, in order:
 
 **Not in scope now:** our own FM-1 firmware hook, the automatic customiser, Wi-Fi or BLE transport, passive SPI
 sniffing. They are parked in section 8.
+
+## Where it stands
+
+| Milestone | State |
+| --- | --- |
+| M0 safety, M1 desk check with a real FM-1 | Not started. No FM-1 at hand. |
+| M2 repo scaffolding | Done. `vendor/patternflow` at v3.12.0; `tools/build-firmware.sh` and `tools/check-patternflow.sh` leave it untouched. CI builds the edition and runs the host tests. |
+| M3 decoder on the desktop | Done, with simulated FM-1s instead of captures (`tests/host`, below). |
+| M4 USB host on Patternflow | Written (`core_fm1mirror_usb.h`) and compiles against Patternflow's toolchain. Untested on hardware. |
+| M5 mirror end to end | Written (`core_fm1mirror.h`, `feature_fm1mirror.h`) and compiles. Patternflow's boundary and source checks pass. Untested on hardware. |
+| M6 fm1-base mirror, M7 soak | Not started. |
+
+**Cost.** Against stock Patternflow v3.12.0 the edition adds 7.1 KB of static RAM (93,688 against 86,600 bytes) and
+69 KB of flash. At runtime it takes about 190 KB of PSRAM: the screen copy, 113 KB, and three 24 KB panel buffers.
+Internal heap for the USB host's tasks and transfers is to be measured in M4.
+
+**What the simulation shows.** In `tests/host`, simulated FM-1s run the real encoders: `bigscreen.h` in v2 and v1,
+and pfkellogg's `screen_mirror.c` v1 (the factory builds' encoder). They feed our pipeline over a USB-MIDI link
+limited to 48, 64 and 128 bytes a millisecond. Konsumer measured about 64 for an FM-1; 128 is the ceiling of
+Felucca's 2 kHz USB poll.
+
+- All three rebuild the FM-1's screen pixel for pixel once it stops changing, with clock packets interleaved and
+  SysEx split across USB transfers.
+- First pixels arrive 5 ms after plug-in with v2, and about 750 ms with v1, after three version 2 probes 250 ms apart.
+- A sequencer playhead at 30 fps: v2 gets 28-30 whole frames a second to the panel, 11-45 ms after the FM-1 drew them.
+  Neither v1 encoder gets a single whole frame through at any budget: v1 resends every changed row in full, at 4 bytes
+  a colour run, so the panel shows rows from different frames until the FM-1 goes still.
+- The whole graph panel redrawn at 30 fps is more than any encoder gets through. The panel lags and mixes frames,
+  then catches up exactly.
+
+So smooth motion needs v2. Factory builds and the official v1 releases will show a visualisation that moves as
+running rows. That limit is on the FM-1's side of the cable, not the S3's.
 
 ## 2. Which FM-1 firmwares will work
 
