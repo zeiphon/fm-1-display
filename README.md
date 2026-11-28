@@ -5,7 +5,8 @@ HUB75). The FM-1 plugs into the panel's ESP32-S3 by USB; if its firmware sends i
 (version 1 or 2), the panel shows the part that moves. This is an unofficial Patternflow edition, `fm1-mirror`:
 stock Patternflow plus one feature.
 
-- The plan and its status: [docs/PLAN.md](docs/PLAN.md)
+- Where things stand: [docs/SUMMARY.md](docs/SUMMARY.md)
+- The plan and its milestones: [docs/PLAN.md](docs/PLAN.md)
 - How the FM-1 mirror protocols came about and compare: [research/mirror-protocols.md](research/mirror-protocols.md)
 - The feature itself, knobs and all: [src/patternflow/features/fm1mirror/README.md](src/patternflow/features/fm1mirror/README.md)
 
